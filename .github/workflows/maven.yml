@@ -1,0 +1,41 @@
+name: Maven build and JavaFX smoke test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install --yes xvfb
+
+      - name: Clean install
+        run: mvn --batch-mode --no-transfer-progress clean install
+
+      - name: Launch JavaFX application
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=5s 60s \
+            xvfb-run --auto-servernum mvn --batch-mode --no-transfer-progress clean javafx:run
+          status=$?
+          if [[ "$status" -ne 124 ]]; then
+            echo "Expected the GUI application to remain open until the smoke-test timeout; exit status: $status" >&2
+            exit 1
+          fi

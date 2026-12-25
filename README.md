@@ -6,6 +6,7 @@ GUI Calculator is a graphical user interface (GUI) calculator application built 
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Visual testing in GitHub Codespaces](#visual-testing-in-github-codespaces)
 - [Features](#features)
 - [Technologies Used](#technologies-used)
 - [Project Structure](#project-structure)
@@ -14,7 +15,7 @@ GUI Calculator is a graphical user interface (GUI) calculator application built 
 - [Acknowledgements](#acknowledgements)
 
 ## Requirements
-- Java Development Kit (JDK) 11 or higher
+- Java Development Kit (JDK) 17 or higher
 - Apache Maven 3.6.0 or higher
 
 ## Installation
@@ -43,6 +44,12 @@ Once the application is running, you will see a calculator interface with the fo
 - Delete the last entered character
 - Clear the display
 - Turn off the calculator
+
+## Visual testing in GitHub Codespaces
+
+Create a Codespace for this repository from the **Code** menu. The Codespace installs the JavaFX desktop and starts the calculator automatically. Open the forwarded **Calculator GUI (noVNC)** port in the **Ports** tab to use the calculator in your browser. The port is private to users with access to the Codespace.
+
+The GitHub Actions workflow runs `mvn clean install` and checks that the JavaFX window can launch under a virtual display. That check is headless; use the Codespace for interactive visual testing. Stop the Codespace when you are finished to avoid using Codespaces time.
 
 ## Features
 - **Custom Styling:** The calculator uses a custom font and theme for an enhanced user experience.
